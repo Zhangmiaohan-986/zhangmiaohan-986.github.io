@@ -1,0 +1,1108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="description" content="Miaohan Zhang — Ph.D. student in Artificial Intelligence, Nankai University. Low-altitude economy, urban air corridors, truck–drone collaborative delivery, heterogeneous VRP, reinforcement learning.">
+<title>Miaohan Zhang | Academic Homepage</title>
+<style>
+/* ================================================================
+   Apple 风格设计系统 · Design Tokens
+   ================================================================ */
+:root{
+  --bg:#ffffff;
+  --bg-alt:#f5f5f7;            /* 苹果官网经典浅灰 */
+  --text:#1d1d1f;              /* 深空灰正文 */
+  --text-2:#6e6e73;            /* 次级文字 */
+  --text-3:#86868b;
+  --accent:#0066cc;            /* 低饱和科技蓝 */
+  --accent-soft:rgba(0,102,204,.08);
+  --border:rgba(0,0,0,.08);
+  --card:#ffffff;
+  --shadow:0 4px 24px rgba(0,0,0,.04);
+  --shadow-hover:0 12px 40px rgba(0,0,0,.10);
+  --radius:18px;
+  --nav-h:52px;
+  --ease:cubic-bezier(.25,.1,.25,1);   /* 苹果原生缓动 */
+  --font:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display",
+         "PingFang SC","Inter","Helvetica Neue","Hiragino Sans GB",
+         "Microsoft YaHei",sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--nav-h) + 16px)}
+body{font-family:var(--font);background:var(--bg);color:var(--text);
+     font-size:17px;line-height:1.65;overflow-x:hidden}
+::selection{background:rgba(0,102,204,.15)}
+a{color:var(--accent);text-decoration:none;transition:opacity .3s var(--ease)}
+a:hover{opacity:.75}
+img{max-width:100%;display:block}
+
+/* ================================================================
+   顶部固定导航 · 毛玻璃
+   ================================================================ */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;height:var(--nav-h);
+    background:rgba(251,251,253,.78);
+    -webkit-backdrop-filter:saturate(180%) blur(20px);
+    backdrop-filter:saturate(180%) blur(20px);
+    border-bottom:1px solid transparent;
+    transition:border-color .4s var(--ease),background .4s var(--ease)}
+nav.scrolled{border-bottom-color:var(--border)}
+.nav-inner{max-width:1024px;margin:0 auto;height:100%;padding:0 22px;
+           display:flex;align-items:center;justify-content:space-between}
+.nav-logo{font-size:17px;font-weight:600;color:var(--text);letter-spacing:-.02em}
+.nav-links{display:flex;align-items:center;gap:30px;list-style:none}
+.nav-links a{font-size:13.5px;color:var(--text-2);font-weight:400}
+.nav-links a:hover{color:var(--text);opacity:1}
+/* 移动端汉堡 */
+.nav-toggle{display:none;background:none;border:none;cursor:pointer;padding:8px}
+.nav-toggle span{display:block;width:18px;height:1.5px;background:var(--text);
+                 margin:4px 0;transition:transform .3s var(--ease),opacity .3s var(--ease)}
+@media(max-width:734px){
+  .nav-toggle{display:block}
+  .nav-links{position:fixed;top:var(--nav-h);left:0;right:0;flex-direction:column;
+             gap:0;background:rgba(251,251,253,.96);
+             -webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);
+             max-height:0;overflow:hidden;transition:max-height .45s var(--ease);
+             border-bottom:1px solid var(--border)}
+  .nav-links.open{max-height:340px}
+  .nav-links li{width:100%}
+  .nav-links a{display:block;padding:15px 26px;font-size:15px;border-top:1px solid var(--border)}
+  nav.menu-open{background:rgba(251,251,253,.96)}
+}
+
+/* ================================================================
+   Hero 首屏
+   ================================================================ */
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;
+      align-items:center;text-align:center;padding:calc(var(--nav-h) + 40px) 22px 60px;
+      position:relative;
+      background:
+        radial-gradient(ellipse 65% 50% at 15% 5%,rgba(0,102,204,.10),transparent 62%),
+        radial-gradient(ellipse 55% 45% at 88% 20%,rgba(80,130,235,.09),transparent 62%),
+        radial-gradient(ellipse 75% 55% at 50% 110%,rgba(0,102,204,.06),transparent 65%),
+        linear-gradient(180deg,#fafbfd 0%,#ffffff 100%)}
+/* —— 首屏背景:低空航路网络(canvas 动态绘制) —— */
+#heroCanvas{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.hero>*{position:relative;z-index:1}
+.hero::after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
+  background:radial-gradient(ellipse 50% 40% at 50% 44%,rgba(255,255,255,.55),transparent 70%)}
+/* 苹果式渐变标题:姓名收尾处晕染科技蓝 */
+.hero h1{background:linear-gradient(118deg,#1d1d1f 42%,#0a4d9e 88%,#0066cc 110%);
+  -webkit-background-clip:text;background-clip:text;
+  -webkit-text-fill-color:transparent;color:#1d1d1f}
+/* —— 正文浅灰区:科研坐标点阵 —— */
+section.alt{background-color:var(--bg-alt);
+  background-image:radial-gradient(rgba(29,29,31,.075) 1px,transparent 1.5px);
+  background-size:26px 26px}
+/* —— 瑞士排版式巨型章节编号(每节左上角的轮廓数字) —— */
+.container{position:relative}
+.sec-num{position:absolute;top:-58px;right:-4px;z-index:0;
+  font-size:clamp(88px,14vw,150px);font-weight:700;line-height:1;
+  letter-spacing:-.05em;color:transparent;user-select:none;pointer-events:none;
+  -webkit-text-stroke:1.5px rgba(0,102,204,.13)}
+section.alt .sec-num{-webkit-text-stroke:1.5px rgba(0,102,204,.16)}
+@media(max-width:734px){.sec-num{top:-44px;font-size:84px}}
+.avatar{width:136px;height:136px;border-radius:50%;margin-bottom:30px;
+        box-shadow:0 8px 32px rgba(0,0,0,.10);
+        display:flex;align-items:center;justify-content:center;
+        background:linear-gradient(135deg,#3a3a3c,#1d1d1f);
+        color:#f5f5f7;font-size:40px;font-weight:500;letter-spacing:.02em;
+        overflow:hidden;user-select:none}
+/* ✏️ 有照片时:删掉 .avatar 内文字,放 <img src="avatar.jpg" alt=""> 即可 */
+.avatar img{width:100%;height:100%;object-fit:cover;object-position:center center}
+.hero h1{font-size:clamp(38px,6vw,56px);font-weight:600;letter-spacing:-.025em;line-height:1.1}
+.hero .identity{margin-top:14px;font-size:clamp(17px,2.5vw,21px);color:var(--text-2);
+                font-weight:400;letter-spacing:-.01em}
+.hero .fields{margin-top:8px;font-size:15px;color:var(--text-3)}
+.hero .slogan{margin-top:26px;font-size:clamp(16px,2.2vw,19px);color:var(--text-2);
+              font-weight:300;max-width:560px;letter-spacing:.01em}
+.hero .slogan em{font-style:normal;color:var(--accent);font-weight:400}
+.scroll-hint{position:absolute;bottom:34px;left:50%;transform:translateX(-50%);
+             color:var(--text-3);animation:float 2.6s var(--ease) infinite}
+.scroll-hint svg{width:20px;height:20px}
+@keyframes float{0%,100%{transform:translate(-50%,0);opacity:.55}50%{transform:translate(-50%,7px);opacity:1}}
+
+/* ================================================================
+   通用版式
+   ================================================================ */
+section{padding:110px 22px}
+section.alt{background-color:var(--bg-alt)}
+.container{max-width:980px;margin:0 auto}
+.sec-label{font-size:13px;font-weight:600;color:var(--accent);text-transform:uppercase;
+           letter-spacing:.12em;margin-bottom:10px}
+.sec-title{font-size:clamp(28px,4.5vw,40px);font-weight:600;letter-spacing:-.02em;
+           line-height:1.15;margin-bottom:14px}
+.sec-sub{font-size:17px;color:var(--text-2);max-width:640px;margin-bottom:52px}
+
+/* 滚动渐现 */
+.reveal{opacity:0;transform:translateY(26px);
+        transition:opacity .85s var(--ease),transform .85s var(--ease)}
+.reveal.visible{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){
+  .reveal{opacity:1;transform:none;transition:none}
+  html{scroll-behavior:auto}
+}
+
+/* ================================================================
+   关于我
+   ================================================================ */
+.about-grid{display:grid;grid-template-columns:1.35fr 1fr;gap:56px;align-items:start}
+.about-bio p{color:var(--text-2);margin-bottom:18px;font-size:16.5px}
+.about-bio p strong{color:var(--text);font-weight:600}
+.edu-item{padding:20px 0;border-bottom:1px solid var(--border)}
+.edu-item:last-child{border-bottom:none}
+.edu-time{font-size:13px;color:var(--text-3);margin-bottom:4px}
+.edu-school{font-size:16.5px;font-weight:600;letter-spacing:-.01em}
+.edu-detail{font-size:14.5px;color:var(--text-2);margin-top:2px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.chip{font-size:13.5px;color:var(--text-2);background:var(--bg-alt);
+      border:1px solid var(--border);border-radius:980px;padding:7px 16px;
+      transition:all .35s var(--ease);cursor:default}
+.chip:hover{color:var(--accent);border-color:rgba(0,102,204,.30);
+            background:var(--accent-soft);transform:translateY(-2px)}
+section.alt .chip{background:#fff}
+@media(max-width:734px){.about-grid{grid-template-columns:1fr;gap:36px}}
+
+/* ================================================================
+   学术成果
+   ================================================================ */
+.pub-group{margin-bottom:54px}
+.pub-group:last-child{margin-bottom:0}
+.pub-group-title{font-size:20px;font-weight:600;letter-spacing:-.015em;margin-bottom:18px;
+                 display:flex;align-items:center;gap:10px}
+.pub-group-title .dot{width:7px;height:7px;border-radius:50%;background:var(--accent)}
+.pub-item{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);
+          padding:24px 28px;margin-bottom:14px;cursor:default;position:relative;overflow:hidden;
+          transition:transform .45s var(--ease),box-shadow .45s var(--ease),border-color .45s var(--ease)}
+.pub-item::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;
+          background:linear-gradient(180deg,var(--accent),rgba(0,102,204,.35));
+          transform:scaleY(0);transform-origin:top;transition:transform .45s var(--ease)}
+.pub-item:hover{transform:translateY(-3px);box-shadow:var(--shadow-hover);
+                border-color:rgba(0,102,204,.18)}
+.pub-item:hover::before{transform:scaleY(1)}
+.pub-title{font-size:16.5px;font-weight:600;letter-spacing:-.01em;line-height:1.45}
+.pub-meta{font-size:14px;color:var(--text-2);margin-top:6px}
+.pub-meta .venue{color:var(--accent);font-weight:500}
+.pub-badge{display:inline-block;font-size:11.5px;font-weight:600;color:var(--accent);
+           background:var(--accent-soft);border-radius:6px;padding:2px 9px;
+           margin-left:8px;vertical-align:1px;letter-spacing:.02em}
+/* 悬浮展开详情 */
+.pub-detail{max-height:0;overflow:hidden;opacity:0;
+            transition:max-height .55s var(--ease),opacity .5s var(--ease),margin .5s var(--ease)}
+.pub-item:hover .pub-detail,.pub-item.expanded .pub-detail{max-height:220px;opacity:1;margin-top:12px}
+.pub-detail p{font-size:14px;color:var(--text-2);line-height:1.6;
+              border-top:1px solid var(--border);padding-top:12px}
+.pub-item.expandable{cursor:pointer}
+.pub-item.expandable summary{list-style:none;outline:none}
+.pub-item.expandable summary::-webkit-details-marker{display:none}
+.pub-item.expandable:not([open]):hover .pub-detail{max-height:0;opacity:0;margin-top:0}
+.pub-item.expandable[open]{border-color:rgba(0,102,204,.22);box-shadow:var(--shadow-hover)}
+.pub-item.expandable[open]::before{transform:scaleY(1)}
+.pub-item.expandable[open] .pub-detail{max-height:1900px;opacity:1;margin-top:14px}
+.expand-hint{display:inline-flex;align-items:center;gap:6px;margin-top:9px;
+             font-size:12px;font-weight:600;color:var(--accent);letter-spacing:.02em}
+.expand-hint::after{content:"+";font-size:15px;line-height:1;transition:transform .35s var(--ease)}
+.pub-item.expandable[open] .expand-hint::after{content:"-";transform:translateY(-1px)}
+.detail-list{border-top:1px solid var(--border);margin-top:12px;padding-top:12px;
+             display:grid;gap:12px}
+.detail-list article{padding:12px 14px;border:1px solid transparent;border-bottom:1px solid rgba(0,0,0,.055);
+                     border-radius:12px;transition:transform .35s var(--ease),box-shadow .35s var(--ease),
+                     border-color .35s var(--ease),background .35s var(--ease)}
+.detail-list article:hover{transform:translateY(-3px) scale(1.01);background:rgba(255,255,255,.86);
+                           border-color:rgba(0,102,204,.14);box-shadow:0 10px 28px rgba(0,0,0,.075)}
+.detail-list article:hover .detail-kicker{letter-spacing:.095em}
+.detail-list article:last-child{border-bottom-color:transparent;padding-bottom:12px}
+.detail-list h4{font-size:14.5px;line-height:1.45;font-weight:600;letter-spacing:-.005em}
+.detail-list p{border-top:none!important;padding-top:5px!important;margin:0;
+               font-size:13.5px!important;line-height:1.55!important;color:var(--text-2)!important}
+.detail-kicker{font-size:12px;text-transform:uppercase;letter-spacing:.08em;
+               color:var(--accent);font-weight:700;margin-bottom:3px;transition:letter-spacing .35s var(--ease)}
+.detail-tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:8px}
+.detail-tags span{font-size:11.5px;color:var(--text-2);border:1px solid var(--border);
+                  border-radius:999px;padding:2px 8px;background:rgba(255,255,255,.7)}
+
+/* ================================================================
+   学术动态 · 时间线
+   ================================================================ */
+.timeline-shell{position:relative;margin-top:-8px}
+.timeline-shell::before{content:"";position:absolute;left:6px;top:18px;bottom:18px;width:1.5px;
+                  background:linear-gradient(180deg,var(--accent) 0%,var(--border) 100%);opacity:.35}
+.timeline{position:relative;max-height:390px;overflow-y:auto;overscroll-behavior:contain;
+          scroll-snap-type:y proximity;padding:10px 10px 10px 30px;scrollbar-width:thin;
+          scrollbar-color:rgba(0,102,204,.38) transparent}
+.timeline::-webkit-scrollbar{width:8px}
+.timeline::-webkit-scrollbar-track{background:transparent}
+.timeline::-webkit-scrollbar-thumb{background:rgba(0,102,204,.28);border-radius:999px}
+.timeline.is-scrolling .tl-card{transform:scale(.985)}
+.tl-item{position:relative;scroll-snap-align:start;padding-bottom:16px}
+.tl-item:last-child{padding-bottom:0}
+.tl-item::before{content:"";position:absolute;left:-29px;top:24px;width:11px;height:11px;
+                 border-radius:50%;background:var(--bg);border:2.5px solid var(--accent);
+                 transition:transform .35s var(--ease),background .35s var(--ease),box-shadow .35s var(--ease)}
+.tl-item:hover::before,.tl-item.open::before{transform:scale(1.35);background:var(--accent);
+                                            box-shadow:0 0 0 7px rgba(0,102,204,.10)}
+.tl-card{display:block;width:100%;text-align:left;background:var(--card);border:1px solid var(--border);
+         border-radius:var(--radius);padding:18px 20px;cursor:pointer;color:inherit;font:inherit;
+         transition:transform .42s var(--ease),box-shadow .42s var(--ease),border-color .42s var(--ease),
+         background .42s var(--ease)}
+.tl-card:hover,.tl-item.open .tl-card{transform:translateY(-3px) scale(1.012);box-shadow:var(--shadow-hover);
+                                      border-color:rgba(0,102,204,.20);background:rgba(255,255,255,.96)}
+.tl-card span{display:block}
+.tl-date{font-size:13px;font-weight:600;color:var(--accent);letter-spacing:.04em}
+.tl-title{font-size:16.5px;font-weight:600;margin-top:4px;letter-spacing:-.01em}
+.tl-desc{font-size:14.5px;color:var(--text-2);margin-top:4px;max-width:680px}
+.tl-more{max-height:0;opacity:0;overflow:hidden;margin-top:0;
+         transition:max-height .45s var(--ease),opacity .4s var(--ease),margin .4s var(--ease)}
+.tl-item.open .tl-more{max-height:180px;opacity:1;margin-top:12px}
+.tl-more span{font-size:13.5px;color:var(--text-2);line-height:1.55;border-top:1px solid var(--border);padding-top:11px}
+
+/* ================================================================
+   技能与特长
+   ================================================================ */
+.skill-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.skill-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);
+            padding:28px 26px;transition:transform .45s var(--ease),box-shadow .45s var(--ease)}
+.skill-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-hover)}
+.skill-icon{width:42px;height:42px;border-radius:12px;
+            background:linear-gradient(135deg,rgba(0,102,204,.14),rgba(0,102,204,.05));
+            border:1px solid rgba(0,102,204,.12);
+            display:flex;align-items:center;justify-content:center;margin-bottom:16px;
+            transition:transform .4s var(--ease)}
+.skill-card:hover .skill-icon{transform:scale(1.08)}
+.skill-icon svg{width:20px;height:20px;stroke:var(--accent)}
+.skill-card h3{font-size:16px;font-weight:600;letter-spacing:-.01em;margin-bottom:8px}
+.skill-card p{font-size:14px;color:var(--text-2);line-height:1.6}
+
+/* ================================================================
+   联系方式
+   ================================================================ */
+#contact{text-align:center;
+  background:radial-gradient(ellipse 60% 55% at 50% 105%,rgba(0,102,204,.07),transparent 70%)}
+/* 主行动按钮:实心蓝色邮箱(苹果官网 CTA 风格) */
+.contact-card.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.contact-card.primary svg{stroke:#fff}
+.contact-card.primary:hover{color:#fff;background:#0a74dd;
+  box-shadow:0 10px 28px rgba(0,102,204,.35)}
+#contact .sec-sub{margin-left:auto;margin-right:auto}
+.contact-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin-top:8px}
+.contact-card{display:flex;align-items:center;gap:10px;background:var(--card);
+              border:1px solid var(--border);border-radius:980px;padding:12px 24px;
+              font-size:14.5px;font-weight:500;color:var(--text);
+              transition:all .4s var(--ease)}
+.contact-card svg{width:17px;height:17px;stroke:var(--text-2);transition:stroke .4s var(--ease)}
+.contact-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-hover);
+                    border-color:rgba(0,102,204,.25);color:var(--accent);opacity:1}
+.contact-card:hover svg{stroke:var(--accent)}
+
+/* ================================================================
+   页脚
+   ================================================================ */
+footer{border-top:1px solid var(--border);padding:34px 22px;text-align:center;
+       font-size:12.5px;color:var(--text-3);background:var(--bg-alt)}
+footer p{margin:3px 0}
+</style>
+</head>
+<body>
+
+<!-- ============ 顶部导航 ============ -->
+<nav id="nav">
+  <div class="nav-inner">
+    <a href="#top" class="nav-logo">Miaohan Zhang</a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#about">About</a></li>
+      <li><a href="#research">Research</a></li>
+      <li><a href="#news">News</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <button class="nav-toggle" id="navToggle" aria-label="Menu">
+      <span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- ============ ① Hero 首屏 ============ -->
+<header class="hero" id="top">
+  <!-- 低空航路网络动态背景(自动绘制,无需修改) -->
+  <canvas id="heroCanvas" aria-hidden="true"></canvas>
+  <div class="avatar">
+    <img src="avatar.jpg" alt="Miaohan Zhang">
+  </div>
+  <h1>Miaohan Zhang</h1>
+  <p class="identity">Ph.D. Student in Artificial Intelligence · Nankai University</p>
+  <p class="fields">Low-Altitude Economy · Urban Air Corridors · Truck–Drone Collaborative Delivery · Heterogeneous VRP · Reinforcement Learning</p>
+  <p class="slogan">Making urban low-altitude logistics <em>orderly, efficient, and trustworthy</em> through intelligent optimization and reinforcement learning.</p>
+  <a href="#about" class="scroll-hint" aria-label="Scroll down">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>
+  </a>
+</header>
+
+<!-- ============ ② 关于我 ============ -->
+<section id="about">
+  <div class="container">
+    <span class="sec-num" aria-hidden="true">01</span>
+    <p class="sec-label reveal">About</p>
+    <h2 class="sec-title reveal">Researching intelligent decision-making for urban airspace.</h2>
+    <div class="about-grid">
+      <div class="about-bio reveal">
+        <p>I am a Ph.D. student in Artificial Intelligence at Nankai University. My research centers on the <strong>low-altitude economy</strong> — <strong>urban air corridor planning</strong> and <strong>truck–drone collaborative delivery</strong> — bridging operations research and machine learning to make real-world urban air logistics safe and efficient.</p>
+        <p>Methodologically, I work on <strong>heterogeneous vehicle routing problems (HVRP)</strong>, spatio-temporal conflict-aware scheduling in bi-layer air–ground networks, and <strong>deep reinforcement learning</strong> for large-scale combinatorial optimization. Before my Ph.D., I worked extensively on UAV trajectory planning and swarm-intelligence metaheuristics, with industry-deployed applications in power-grid inspection, tobacco logistics, and emergency distribution.</p>
+        <div class="chips">
+          <span class="chip">Low-Altitude Economy</span>
+          <span class="chip">Air Corridor Planning</span>
+          <span class="chip">Truck–Drone Delivery</span>
+          <span class="chip">Heterogeneous VRP</span>
+          <span class="chip">Reinforcement Learning</span>
+          <span class="chip">Swarm Intelligence</span>
+        </div>
+      </div>
+      <div class="reveal">
+        <div class="edu-item">
+          <p class="edu-time">2024 — Present</p>
+          <p class="edu-school">Nankai University</p>
+          <p class="edu-detail">Ph.D. Student in Artificial Intelligence</p>
+        </div>
+        <div class="edu-item">
+          <p class="edu-time">2021 — 2024</p>
+          <p class="edu-school">Kunming University of Science and Technology</p>
+          <p class="edu-detail">M.Eng. in Transportation · Faculty of Civil Aviation &amp; Aeronautics</p>
+        </div>
+        <div class="edu-item">
+          <p class="edu-time">2017 — 2021</p>
+          <p class="edu-school">Kunming University of Science and Technology</p>
+          <p class="edu-detail">B.Eng. in Logistics Engineering</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ③ 学术成果 ============ -->
+<section id="research" class="alt">
+  <div class="container">
+    <span class="sec-num" aria-hidden="true">02</span>
+    <p class="sec-label reveal">Research</p>
+    <h2 class="sec-title reveal">Publications · Projects · Honors</h2>
+    <p class="sec-sub reveal">Hover over individual cards; click grouped cards to open full details on this page.</p>
+
+    <!-- ✏️ Selected publications: copy a .pub-item block to add more -->
+    <div class="pub-group reveal">
+      <h3 class="pub-group-title"><span class="dot"></span>Selected Publications</h3>
+      <div class="pub-item">
+        <p class="pub-title">
+          M-SIALNS for Air–Ground Collaborative Inspection: Spatio-Temporal Conflict Mitigation in Complex Bi-Layer Networks
+          <span class="pub-badge">IEEE TITS</span>
+        </p>
+        <p class="pub-meta"><strong>Zhang M</strong>, Xu Y, Yu X, et al. · First author · <span class="venue">IEEE Transactions on Intelligent Transportation Systems</span> · 2026</p>
+        <div class="pub-detail"><p>
+          A multi-strategy improved adaptive large neighborhood search (M-SIALNS) for air–ground collaborative inspection, mitigating spatio-temporal conflicts in complex bi-layer (aerial–ground) networks.
+        </p></div>
+      </div>
+      <div class="pub-item">
+        <p class="pub-title">
+          Safe Truck–Drone Delivery in Urban Air Corridors: Joint Task Assignment and Conflict-Aware Scheduling
+          <span class="pub-badge">Under Review</span>
+        </p>
+        <p class="pub-meta">First author · <span class="venue">IEEE Transactions on Intelligent Transportation Systems</span> · under review</p>
+        <div class="pub-detail"><p>
+          Joint task assignment and conflict-aware scheduling for truck–drone collaborative delivery operating within structured urban air corridors, with safety as a first-class constraint.
+        </p></div>
+      </div>
+      <div class="pub-item">
+        <p class="pub-title">
+          A Multi-Strategy Improved Differential Evolution Algorithm for UAV 3D Trajectory Planning in Complex Mountainous Environments
+          <span class="pub-badge">IF 8.0 · Q1 TOP</span>
+        </p>
+        <p class="pub-meta"><strong>Zhang M</strong>, Han Y, Chen S, et al. · First author · <span class="venue">Engineering Applications of Artificial Intelligence</span>, 125: 106672 · 2023</p>
+        <div class="pub-detail"><p>
+          A multi-strategy improved differential evolution algorithm for 3D UAV trajectory planning under the complex terrain and multi-constraint conditions of mountainous environments.
+        </p></div>
+      </div>
+      <details class="pub-item expandable long-detail">
+        <summary>
+          <div class="pub-title">
+            Co-Authored &amp; Earlier Work
+            <span class="pub-badge">10+ papers</span>
+          </div>
+          <div class="pub-meta"><span class="venue">Science Progress</span> 2021 · <span class="venue">Sensors and Materials</span> 2022 (corresponding author) · <span class="venue">Journal of Imaging Science and Technology</span> 2023 · and 6 papers in leading Chinese core journals</div>
+          <span class="expand-hint">Open full publication list</span>
+        </summary>
+        <div class="pub-detail">
+          <div class="detail-list">
+            <article>
+              <div class="detail-kicker">SCI · Co-authored</div>
+              <h4>Study on Border Patrol Task Planning of Heterogeneous UAVs Group Based on Swarm Intelligence</h4>
+              <p>Pan N, <strong>Zhang M</strong>, Sun Y, et al. <span class="venue">Science Progress</span>, 104(4_suppl): 00368504221094722, 2021.</p>
+            </article>
+            <article>
+              <div class="detail-kicker">EI · Corresponding author</div>
+              <h4>“First Kilometer” Scheduling Task of Multiple Unmanned Aerial Vehicles Based on Multisource Heterogeneous Sensors</h4>
+              <p>Yang X, <strong>Zhang M*</strong>, Pan N, et al. <span class="venue">Sensors and Materials</span>, 34(8): 3339–3358, 2022.</p>
+            </article>
+            <article>
+              <div class="detail-kicker">Accepted · Co-authored</div>
+              <h4>Track Planning for Damage Detection on the Building Enclosure by UAV Considering Image Detection</h4>
+              <p>Pan N, <strong>Zhang M</strong>, Yang X, et al. <span class="venue">Journal of Imaging Science and Technology</span>, 2023.</p>
+            </article>
+            <article>
+              <div class="detail-kicker">Chinese core · First author</div>
+              <h4>Heterogeneous Vehicle Scheduling for Urban Commercial-Supermarket Logistics Distribution</h4>
+              <p><strong>Zhang M</strong>, An Y, Pan N, et al. Journal of Kunming University of Science and Technology (Natural Sciences), 47(06):154–162+181, 2022.</p>
+            </article>
+            <article>
+              <div class="detail-kicker">Chinese core / CSCD</div>
+              <h4>Multi-UAV Cooperative Path Planning for Urban Patrol</h4>
+              <p>Pan N, <strong>Zhang M</strong>, Han Y, et al. Information and Control, 51(04):411–422, 2022.</p>
+            </article>
+            <article>
+              <div class="detail-kicker">Chinese core / CSCD</div>
+              <h4>Multi-Objective Constrained Finished-Cigarette Sales-Order Distribution Scheduling Optimization</h4>
+              <p>Ouyang S, <strong>Zhang M</strong>, Xie J, et al. Acta Tabacaria Sinica, online first, 2023.</p>
+            </article>
+            <article>
+              <div class="detail-kicker">Chinese core / CSCD · Accepted</div>
+              <h4>Urban Emergency-Supply Distribution Optimization under Major Public-Health Events</h4>
+              <p>Pan N, <strong>Zhang M</strong>, Cao J, et al. Operations Research and Management, accepted.</p>
+            </article>
+            <article>
+              <div class="detail-kicker">Research theme</div>
+              <h4>Additional Chinese-core outputs and manuscripts</h4>
+              <p>Selected earlier work covers UAV trajectory planning, heterogeneous-fleet distribution, emergency logistics, and engineering optimization for real-world transportation systems.</p>
+            </article>
+          </div>
+        </div>
+      </details>
+    </div>
+
+    <div class="pub-group reveal">
+      <h3 class="pub-group-title"><span class="dot"></span>Research Projects</h3>
+      <div class="pub-item">
+        <p class="pub-title">EV Charging Infrastructure &amp; Distribution-Grid Co-Planning</p>
+        <p class="pub-meta">Researcher · Longshine Technology Group (internship) · 2023.06 — 2024.07</p>
+        <div class="pub-detail"><p>
+          Built LWR-based urban traffic-flow models, charging-demand forecasting methods, and mixed-integer station-siting models for coordinated charging-infrastructure and distribution-grid planning.
+        </p></div>
+      </div>
+      <div class="pub-item">
+        <p class="pub-title">Optimal Warehousing &amp; Distribution of Metering Assets</p>
+        <p class="pub-meta">Researcher · Yunnan Power Grid Metering Center, NARI internship · 2022.07 — 2023.05</p>
+        <div class="pub-detail"><p>
+          Designed heterogeneous-vehicle routing models for urban, suburban, and emergency metering-asset distribution networks, supported by multi-strategy whale, beluga, and multi-objective ant-colony optimizers.
+        </p></div>
+      </div>
+      <div class="pub-item">
+        <p class="pub-title">Multi-Objective Logistics Scheduling for Finished Tobacco Products</p>
+        <p class="pub-meta">Researcher · Hongyun Honghe Tobacco (Group) Co., Ltd. · 2021.08 — 2022.06</p>
+        <div class="pub-detail"><p>
+          Developed cross-regional, large-scale heterogeneous-fleet logistics models with multi-depot transfer, order splitting, permit, and vehicle-type constraints; the hybrid VNS / multi-verse optimizer was integrated into the production business system.
+        </p></div>
+      </div>
+      <div class="pub-item">
+        <p class="pub-title">UAV Swarm Collaborative Control and Applications</p>
+        <p class="pub-meta">Researcher · Yunnan Provincial Basic Research Program · 2020.04 — 2021.06</p>
+        <div class="pub-detail"><p>
+          Built power-grid inspection trajectory-planning models for urban and mountainous scenarios, mapping multi-constraint UAV missions to improved swarm-intelligence solvers and producing multiple SCI / core-journal outputs.
+        </p></div>
+      </div>
+      <details class="pub-item expandable long-detail">
+        <summary>
+          <div class="pub-title">Additional Applied Optimization &amp; Academic Practice</div>
+          <div class="pub-meta">Selected supplementary project, bidding, and modeling work · 2020 — 2024</div>
+          <span class="expand-hint">Open detailed experience</span>
+        </summary>
+        <div class="pub-detail">
+          <div class="detail-list">
+            <article>
+              <div class="detail-kicker">Project documentation</div>
+              <h4>Feasibility studies, project responses, and bidding materials</h4>
+              <p>Prepared feasibility-study reports, technical response documents, and project-bidding materials for applied logistics, power-grid, and charging-infrastructure projects.</p>
+            </article>
+            <article>
+              <div class="detail-kicker">Competition · Team leader</div>
+              <h4>12th MathorCup Mathematical Modeling Challenge</h4>
+              <p>Second Prize as team leader, with modeling work connected to operations research, logistics scheduling, and decision optimization.</p>
+            </article>
+            <article>
+              <div class="detail-kicker">Competition · Team leader</div>
+              <h4>Transportation Science and Technology Competition</h4>
+              <p>Excellent Award in the 4th Transportation Science and Technology Competition of Kunming University of Science and Technology.</p>
+            </article>
+            <article>
+              <div class="detail-kicker">Competition</div>
+              <h4>Energy Conservation and Emission Reduction Practice Competition</h4>
+              <p>Third Prize in the university-level energy-conservation competition connected to the 15th National College Student Energy Conservation and Emission Reduction Practice and Technology Competition.</p>
+            </article>
+            <article>
+              <div class="detail-kicker">Engineering capability</div>
+              <h4>Model-to-algorithm implementation experience</h4>
+              <p>Repeatedly translated real operational constraints into mathematical optimization models, encoding schemes, and heuristic / metaheuristic solvers for practical engineering systems.</p>
+            </article>
+          </div>
+        </div>
+      </details>
+    </div>
+    <div class="pub-group reveal">
+      <h3 class="pub-group-title"><span class="dot"></span>Honors &amp; Awards</h3>
+      <div class="pub-item">
+        <p class="pub-title">National Graduate Scholarship</p>
+        <p class="pub-meta">Ministry of Education of China · 2022</p>
+        <div class="pub-detail"><p>
+          A national-level graduate honor recognizing academic performance, research potential, and comprehensive development.
+        </p></div>
+      </div>
+      <div class="pub-item">
+        <p class="pub-title">Provincial Merit Student</p>
+        <p class="pub-meta">Yunnan Province · 2022 — 2023</p>
+        <div class="pub-detail"><p>
+          Provincial recognition for sustained academic excellence, research engagement, and student leadership.
+        </p></div>
+      </div>
+      <div class="pub-item">
+        <p class="pub-title">First-Class Graduate Academic Scholarship ×2</p>
+        <p class="pub-meta">Kunming University of Science and Technology · 2021 &amp; 2022</p>
+        <div class="pub-detail"><p>
+          Awarded in two consecutive years for strong graduate coursework, research output, and academic performance.
+        </p></div>
+      </div>
+      <div class="pub-item">
+        <p class="pub-title">Second Prize (Team Leader), the 12th MathorCup Mathematical Modeling Challenge</p>
+        <p class="pub-meta">China Society for Industrial and Applied Mathematics · 2022</p>
+        <div class="pub-detail"><p>
+          Led the modeling team in a national mathematical-modeling competition, with work connected to logistics scheduling and operations-research decision models.
+        </p></div>
+      </div>
+      <details class="pub-item expandable long-detail">
+        <summary>
+          <div class="pub-title">
+            Additional Honors &amp; Academic Competitions
+            <span class="pub-badge">Selected awards</span>
+          </div>
+          <div class="pub-meta">Transportation science competition · energy-conservation practice competition · applied modeling experience</div>
+          <span class="expand-hint">Open full honors list</span>
+        </summary>
+        <div class="pub-detail">
+          <div class="detail-list">
+            <article>
+              <div class="detail-kicker">Competition · Team leader</div>
+              <h4>Excellent Award, 4th Transportation Science and Technology Competition</h4>
+              <p>Kunming University of Science and Technology. Led project modeling and technical presentation around transportation-system analysis and optimization.</p>
+            </article>
+            <article>
+              <div class="detail-kicker">Competition</div>
+              <h4>Third Prize, Energy Conservation and Emission Reduction Practice Competition</h4>
+              <p>University-level competition connected to the 15th National College Student Energy Conservation and Emission Reduction Practice and Technology Competition.</p>
+            </article>
+            <article>
+              <div class="detail-kicker">Academic practice</div>
+              <h4>Applied modeling, optimization, and project-response work</h4>
+              <p>Supplementary honors and practice experience came from translating real logistics, power-grid, and low-altitude-operation constraints into mathematical models and algorithmic solutions.</p>
+            </article>
+          </div>
+        </div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ④ 学术动态 ============ -->
+<section id="news">
+  <div class="container">
+    <span class="sec-num" aria-hidden="true">03</span>
+    <p class="sec-label reveal">News</p>
+    <h2 class="sec-title reveal">Recent updates.</h2>
+    <p class="sec-sub reveal">Research progress, publications, and milestones, in reverse chronological order.</p>
+    <!-- ✏️ Add news: copy a .tl-item block (newest on top) -->
+    <div class="timeline-shell reveal">
+      <div class="timeline" id="timeline">
+        <div class="tl-item open">
+          <button class="tl-card" type="button">
+            <span class="tl-date">2026.06</span>
+            <span class="tl-title">Academic homepage refined and launched</span>
+            <span class="tl-desc">Research outputs, projects, honors, and contact profiles are organized into expandable on-page cards.</span>
+            <span class="tl-more"><span>The homepage now presents selected publications, reverse-chronological research projects, grouped earlier work, a scrollable update timeline, and academic-profile links for future maintenance.</span></span>
+          </button>
+        </div>
+        <div class="tl-item">
+          <button class="tl-card" type="button">
+            <span class="tl-date">2026</span>
+            <span class="tl-title">Paper published in IEEE TITS</span>
+            <span class="tl-desc">M-SIALNS for air-ground collaborative inspection was accepted by IEEE Transactions on Intelligent Transportation Systems.</span>
+            <span class="tl-more"><span>The work studies spatio-temporal conflict mitigation in complex bi-layer networks and supports safe air-ground collaborative inspection under operational constraints.</span></span>
+          </button>
+        </div>
+        <div class="tl-item">
+          <button class="tl-card" type="button">
+            <span class="tl-date">2026</span>
+            <span class="tl-title">Truck-drone delivery manuscript under review</span>
+            <span class="tl-desc">Safe truck-drone delivery in urban air corridors is under review at IEEE Transactions on Intelligent Transportation Systems.</span>
+            <span class="tl-more"><span>The manuscript focuses on joint task assignment and conflict-aware scheduling for structured urban air-corridor operations.</span></span>
+          </button>
+        </div>
+        <div class="tl-item">
+          <button class="tl-card" type="button">
+            <span class="tl-date">2024.09</span>
+            <span class="tl-title">Started Ph.D. at Nankai University</span>
+            <span class="tl-desc">Joined the Ph.D. program in Artificial Intelligence, focusing on low-altitude economy and intelligent urban air logistics.</span>
+            <span class="tl-more"><span>The current research direction connects urban air corridor planning, heterogeneous routing, truck-drone collaborative delivery, and reinforcement learning for combinatorial optimization.</span></span>
+          </button>
+        </div>
+        <div class="tl-item">
+          <button class="tl-card" type="button">
+            <span class="tl-date">2023.06 — 2024.07</span>
+            <span class="tl-title">EV charging infrastructure and distribution-grid co-planning</span>
+            <span class="tl-desc">Worked on charging-demand forecasting, urban traffic-flow modeling, and mixed-integer station-siting models.</span>
+            <span class="tl-more"><span>The project linked transportation demand, charging-station layout, and distribution-grid constraints to support coordinated infrastructure planning.</span></span>
+          </button>
+        </div>
+        <div class="tl-item">
+          <button class="tl-card" type="button">
+            <span class="tl-date">2023</span>
+            <span class="tl-title">First-author EAAI paper on UAV trajectory planning</span>
+            <span class="tl-desc">Published a multi-strategy improved differential evolution algorithm for 3D UAV trajectory planning in mountainous environments.</span>
+            <span class="tl-more"><span>The paper appeared in Engineering Applications of Artificial Intelligence, 125:106672, and targets complex terrain, safety constraints, and multi-strategy metaheuristic optimization.</span></span>
+          </button>
+        </div>
+        <div class="tl-item">
+          <button class="tl-card" type="button">
+            <span class="tl-date">2022</span>
+            <span class="tl-title">Graduate scholarship and provincial student honor</span>
+            <span class="tl-desc">Received the National Graduate Scholarship and Yunnan Provincial Merit Student recognition.</span>
+            <span class="tl-more"><span>These honors reflect sustained graduate research output, academic performance, and applied optimization work during the master's stage.</span></span>
+          </button>
+        </div>
+        <div class="tl-item">
+          <button class="tl-card" type="button">
+            <span class="tl-date">2021.08 — 2022.06</span>
+            <span class="tl-title">Finished tobacco products logistics scheduling project</span>
+            <span class="tl-desc">Developed multi-objective heterogeneous-fleet scheduling models for large-scale logistics distribution.</span>
+            <span class="tl-more"><span>The work handled multi-depot transfer, order splitting, permit constraints, and vehicle-type differences, with algorithmic results integrated into a production business system.</span></span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ⑤ 技能与特长 ============ -->
+<section id="skills" class="alt">
+  <div class="container">
+    <span class="sec-num" aria-hidden="true">04</span>
+    <p class="sec-label reveal">Skills</p>
+    <h2 class="sec-title reveal">Research toolkit.</h2>
+    <div class="skill-grid">
+      <div class="skill-card reveal">
+        <div class="skill-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17l6-6-6-6M12 19h8"/></svg></div>
+        <h3>Programming</h3>
+        <p>Python / MATLAB / C++; from exact methods to metaheuristics and deep RL, engineered for real industrial systems</p>
+      </div>
+      <div class="skill-card reveal">
+        <div class="skill-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18"/></svg></div>
+        <h3>Optimization</h3>
+        <p>Gurobi / CPLEX; MILP modeling, ALNS, differential evolution &amp; swarm-intelligence metaheuristics for VRP variants and trajectory planning</p>
+      </div>
+      <div class="skill-card reveal">
+        <div class="skill-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 16v-5M12 16V8M16 16v-3"/></svg></div>
+        <h3>Machine Learning</h3>
+        <p>PyTorch; graph neural networks and reinforcement learning (DQN / PPO / attention models) for combinatorial optimization</p>
+      </div>
+      <div class="skill-card reveal">
+        <div class="skill-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21c4.97 0 9-4.03 9-9s-4.03-9-9-9-9 4.03-9 9 4.03 9 9 9zM3.6 9h16.8M3.6 15h16.8M12 3a13.5 13.5 0 010 18"/></svg></div>
+        <h3>Academic</h3>
+        <p>Academic writing &amp; presentation in English (CET-6); LaTeX / Zotero / Git workflow; feasibility studies and project bidding experience</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ⑥ 联系方式 ============ -->
+<section id="contact">
+  <div class="container">
+    <span class="sec-num" aria-hidden="true">05</span>
+    <p class="sec-label reveal">Contact</p>
+    <h2 class="sec-title reveal">Let's connect.</h2>
+    <p class="sec-sub reveal">Open to academic exchange, research collaboration, and discussion.</p>
+    <!-- ✏️ Contact links: delete any <a> you don't need -->
+    <div class="contact-grid reveal">
+      <a class="contact-card primary" href="mailto:1120240303@mail.nankai.edu.cn">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 7l9 6 9-6"/></svg>
+        <span>Email</span>
+      </a>
+      <a class="contact-card" href="https://github.com/Zhangmiaohan-986" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-4.5 1.4-4.5-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 00-1.3-3.2 4.2 4.2 0 00-.1-3.2s-1-.3-3.4 1.3a11.5 11.5 0 00-6 0C6.7 2.8 5.6 3.1 5.6 3.1a4.2 4.2 0 00-.1 3.2A4.6 4.6 0 004.2 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg>
+        <span>GitHub</span>
+      </a>
+      <a class="contact-card" href="https://scholar.google.com/citations?view_op=search_authors&amp;mauthors=Miaohan%20ZHANG%20maomigpt%40gmail.com&amp;hl=en" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 9L12 4 2 9l10 5 10-5zM6 11.5V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-4.5"/></svg>
+        <span>Google Scholar</span>
+      </a>
+      <a class="contact-card" href="https://orcid.org/0000-0002-1731-5012" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8.5 8.5v7M8.5 6.8v.1m3 1.6v7m0-7h2.5a3.5 3.5 0 010 7H11.5"/></svg>
+        <span>ORCID</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ⑦ 页脚 ============ -->
+<footer>
+  <p>© <span id="year">2026</span> Miaohan Zhang · All rights reserved</p>
+  <p>Last updated: <span id="updated">2026-06</span> · Hosted on GitHub Pages</p>
+</footer>
+
+<script>
+/* ================================================================
+   交互脚本(轻量,无任何外部依赖)
+   ================================================================ */
+
+/* —— 导航滚动态 —— */
+const nav = document.getElementById('nav');
+addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 12), {passive:true});
+
+/* —— 移动端菜单 —— */
+const navToggle = document.getElementById('navToggle');
+const navLinks  = document.getElementById('navLinks');
+navToggle.addEventListener('click', () => {
+  navLinks.classList.toggle('open');
+  nav.classList.toggle('menu-open');
+});
+navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+  navLinks.classList.remove('open');
+  nav.classList.remove('menu-open');
+}));
+
+/* —— 滚动渐现(IntersectionObserver,逐个交错出现)—— */
+const io = new IntersectionObserver(entries => {
+  entries.forEach((en, i) => {
+    if(en.isIntersecting){
+      en.target.style.transitionDelay = (Math.min(i, 4) * 70) + 'ms';
+      en.target.classList.add('visible');
+      io.unobserve(en.target);
+    }
+  });
+}, {threshold:.12, rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+/* —— 成果卡片:触屏设备点按展开详情 —— */
+document.querySelectorAll('.pub-item:not(.expandable)').forEach(item => {
+  item.addEventListener('click', () => {
+    if(matchMedia('(hover: none)').matches) item.classList.toggle('expanded');
+  });
+});
+
+/* —— 时间线:滚动阻尼感 + 点击展开单条详情 —— */
+const timeline = document.getElementById('timeline');
+if(timeline){
+  let timelineTimer = null;
+  timeline.addEventListener('scroll', () => {
+    timeline.classList.add('is-scrolling');
+    clearTimeout(timelineTimer);
+    timelineTimer = setTimeout(() => timeline.classList.remove('is-scrolling'), 140);
+  }, {passive:true});
+  timeline.querySelectorAll('.tl-card').forEach(card => {
+    card.setAttribute('aria-expanded', card.closest('.tl-item').classList.contains('open'));
+    card.addEventListener('click', () => {
+      const item = card.closest('.tl-item');
+      const isOpen = item.classList.contains('open');
+      timeline.querySelectorAll('.tl-item.open').forEach(el => el.classList.remove('open'));
+      if(!isOpen) item.classList.add('open');
+      timeline.querySelectorAll('.tl-card').forEach(btn =>
+        btn.setAttribute('aria-expanded', btn.closest('.tl-item').classList.contains('open'))
+      );
+    });
+  });
+}
+
+/* —— 页脚年份自动更新 —— */
+document.getElementById('year').textContent = new Date().getFullYear();
+
+/* ================================================================
+   首屏背景:低空航路网络
+   节点 = 城市起降点 · 连线 = 空中走廊 · 光点 = 巡航无人机
+   极淡配色,克制呈现,呼应「空中走廊规划 / 车-机协同配送」研究
+   ================================================================ */
+(function(){
+  const cv = document.getElementById('heroCanvas');
+  if(!cv) return;
+  const ctx = cv.getContext('2d');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const BLUE = a => `rgba(0,102,204,${a})`;
+  let W, H, dpr, raf = null, running = true;
+  let nodes = [], drones = [], corridors = [], cDrones = [], buildings = [], pads = [];
+  let truck = null, couriers = [], skyTop = 0, roadY = 0;
+
+  function resize(){
+    dpr = Math.min(devicePixelRatio || 1, 2);
+    W = cv.clientWidth; H = cv.clientHeight;
+    cv.width = W * dpr; cv.height = H * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    init();
+    if(reduced) draw(); /* 减弱动态:只画一帧静态画面 */
+  }
+
+  function init(){
+    roadY = H - 26;
+    skyTop = H - 175;
+    /* —— 城市天际线(远近两层)+ 楼顶起降点 vertiport —— */
+    buildings = []; pads = [];
+    for(const layer of [0, 1]){
+      let x = -30;
+      while(x < W + 40){
+        const w = 26 + Math.random() * 54;
+        const h = layer === 0 ? 50 + Math.random() * 115 : 24 + Math.random() * 68;
+        buildings.push({x, w, h, layer});
+        if(layer === 1 && h > 38 && Math.random() < .5) pads.push({x: x + w / 2, y: roadY - h});
+        x += w + 6 + Math.random() * 20;
+      }
+    }
+    if(!pads.length) pads.push({x: W * .7, y: roadY - 56});
+    /* —— 高空协同调度网络(仅上半空域) —— */
+    const n = Math.max(26, Math.min(52, Math.round(W / 28)));
+    nodes = Array.from({length: n}, () => ({
+      x: Math.random() * W,
+      y: Math.random() * (skyTop - 70),
+      vx: (Math.random() - .5) * .16,
+      vy: (Math.random() - .5) * .13,
+      r: 1.5 + Math.random() * 1.1
+    }));
+    drones = Array.from({length: W > 734 ? 10 : 5}, () => newDrone());
+    /* —— 城市空中走廊(分层虚线航道) —— */
+    const lanes = W > 734 ? 3 : 2;
+    corridors = Array.from({length: lanes}, (_, i) =>
+      ({y: H * (.52 + i * .085), bend: 16 + Math.random() * 26}));
+    cDrones = [];
+    corridors.forEach((c, i) => {
+      const k = W > 734 ? 3 : 2;
+      for(let j = 0; j < k; j++)
+        cDrones.push({lane: i, t: Math.random(), dir: j % 2 ? -1 : 1,
+                      speed: .0011 + Math.random() * .0009});
+    });
+    /* —— 地面配送车 + 接驳无人机机队(车↔楼顶交叉协同) —— */
+    truck = {x: Math.random() * W, v: .45};
+    couriers = [];
+    const nc = W > 734 ? 3 : 2;   /* 1 架驻车顶,其余驻各楼顶 */
+    for(let i = 0; i < nc; i++){
+      const atTruck = i === 0;
+      const p = pads[Math.floor(Math.random() * pads.length)];
+      couriers.push({
+        idx: i,
+        at: atTruck ? 'truck' : 'pad',
+        pad: atTruck ? null : p,
+        state: 'wait',
+        wait: 80 + Math.random() * 380,
+        x: atTruck ? truck.x : p.x,
+        y: atTruck ? roadY - 18 : p.y - 9,
+        sx: 0, sy: 0, t: 0, target: null
+      });
+    }
+  }
+
+  function newDrone(){
+    /* 小蓝点只沿可见航线飞:目标取邻近节点 */
+    const a = Math.floor(Math.random() * nodes.length);
+    const near = [];
+    for(let j = 0; j < nodes.length; j++){
+      if(j === a) continue;
+      if(Math.hypot(nodes[a].x - nodes[j].x, nodes[a].y - nodes[j].y) < 190) near.push(j);
+    }
+    const b = near.length ? near[Math.floor(Math.random() * near.length)]
+                          : (a + 1) % nodes.length;
+    return {a, b, t: 0, speed: .0024 + Math.random() * .0020};
+  }
+
+  /* 走廊为缓弧航道:两端略低、中段略高 */
+  function corridorPos(c, t){
+    return [t * W, c.y - Math.sin(t * Math.PI) * c.bend];
+  }
+
+  function tail(x, y, tx, ty, a){
+    const g = ctx.createLinearGradient(tx, ty, x, y);
+    g.addColorStop(0, BLUE(0)); g.addColorStop(1, BLUE(a));
+    ctx.strokeStyle = g; ctx.lineWidth = 1.6;
+    ctx.beginPath(); ctx.moveTo(tx, ty); ctx.lineTo(x, y); ctx.stroke();
+  }
+
+  function droneDot(x, y, r, a){
+    ctx.save();
+    ctx.shadowColor = BLUE(.6); ctx.shadowBlur = 8;
+    ctx.fillStyle = BLUE(a);
+    ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
+    ctx.restore();
+  }
+
+  /* 四旋翼无人机剪影(俯视 X 型机架);col 可换配色 */
+  function drone(x, y, s, a, col){
+    col = col || '40,60,90';
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.strokeStyle = `rgba(${col},${a})`;
+    ctx.fillStyle = `rgba(${col},${a})`;
+    ctx.lineWidth = 1.1;
+    ctx.beginPath();
+    ctx.moveTo(-s, -s * .55); ctx.lineTo(s, s * .55);
+    ctx.moveTo(-s, s * .55);  ctx.lineTo(s, -s * .55);
+    ctx.stroke();
+    ctx.beginPath(); ctx.ellipse(0, 0, s * .44, s * .30, 0, 0, Math.PI * 2); ctx.fill();
+    for(const [px, py] of [[-s, -s * .55], [s, s * .55], [-s, s * .55], [s, -s * .55]]){
+      ctx.beginPath(); ctx.arc(px, py, s * .36, 0, Math.PI * 2); ctx.stroke();
+    }
+    ctx.restore();
+  }
+
+  function rr(x, y, w, h, r){
+    ctx.beginPath();
+    if(ctx.roundRect) ctx.roundRect(x, y, w, h, r); else ctx.rect(x, y, w, h);
+    ctx.fill();
+  }
+
+  function draw(){
+    ctx.clearRect(0, 0, W, H);
+    /* ① 高空协同调度网络:近距实线 + 远距虚线,交错成网 */
+    const R = 190;
+    for(let i = 0; i < nodes.length; i++) for(let j = i + 1; j < nodes.length; j++){
+      const d = Math.hypot(nodes[i].x - nodes[j].x, nodes[i].y - nodes[j].y);
+      if(d < R){
+        const a = 1 - d / R;
+        if(d < R * .55){ ctx.setLineDash([]);     ctx.strokeStyle = BLUE(a * .22); }
+        else           { ctx.setLineDash([5, 7]); ctx.strokeStyle = BLUE(a * .32); }
+        ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.moveTo(nodes[i].x, nodes[i].y);
+        ctx.lineTo(nodes[j].x, nodes[j].y); ctx.stroke();
+      }
+    }
+    ctx.setLineDash([]);
+    for(const p of nodes){
+      ctx.fillStyle = BLUE(.07);
+      ctx.beginPath(); ctx.arc(p.x, p.y, p.r + 3.2, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = 'rgba(40,60,90,.26)';
+      ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill();
+    }
+    if(!reduced) for(const dr of drones){
+      const A = nodes[dr.a], B = nodes[dr.b];
+      const x = A.x + (B.x - A.x) * dr.t, y = A.y + (B.y - A.y) * dr.t;
+      const k = Math.max(0, dr.t - .10);
+      tail(x, y, A.x + (B.x - A.x) * k, A.y + (B.y - A.y) * k, .5);
+      droneDot(x, y, 2.3, .72);
+    }
+    /* ② 城市空中走廊:分层虚线航道 + 双向巡航机队 */
+    ctx.setLineDash([7, 9]);
+    for(const c of corridors){
+      ctx.strokeStyle = BLUE(.17); ctx.lineWidth = 1.2;
+      ctx.beginPath();
+      for(let t = 0; t <= 1.0001; t += .04){
+        const [x, y] = corridorPos(c, t);
+        t === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+    }
+    ctx.setLineDash([]);
+    for(const d of cDrones){
+      const t = d.dir === 1 ? d.t : 1 - d.t;
+      const [x, y] = corridorPos(corridors[d.lane], t);
+      if(!reduced){
+        const k = Math.max(0, Math.min(1, t - d.dir * .06));
+        const [tx, ty] = corridorPos(corridors[d.lane], k);
+        tail(x, y, tx, ty, .45);
+      }
+      drone(x, y, 3.4, .85, '0,102,204');   /* 走廊作业微型机 */
+    }
+    /* ③ 城市天际线 */
+    for(const b of buildings){
+      ctx.fillStyle = b.layer === 0 ? 'rgba(29,29,31,.05)' : 'rgba(29,29,31,.095)';
+      ctx.fillRect(b.x, roadY - b.h, b.w, b.h);
+    }
+    /* 楼顶起降点 vertiport */
+    for(const p of pads){
+      ctx.strokeStyle = BLUE(.40); ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.arc(p.x, p.y - 3, 3.2, 0, Math.PI * 2); ctx.stroke();
+      ctx.fillStyle = BLUE(.45);
+      ctx.beginPath(); ctx.arc(p.x, p.y - 3, 1, 0, Math.PI * 2); ctx.fill();
+    }
+    /* ④ 地面道路 + 配送车 */
+    ctx.strokeStyle = 'rgba(29,29,31,.10)'; ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(0, roadY + .5); ctx.lineTo(W, roadY + .5); ctx.stroke();
+    const ty0 = roadY - 4;
+    ctx.fillStyle = 'rgba(40,60,90,.40)';
+    rr(truck.x - 13, ty0 - 9, 17, 9, 2);
+    rr(truck.x + 5, ty0 - 6, 8, 6, 1.5);
+    ctx.fillStyle = 'rgba(40,60,90,.50)';
+    ctx.beginPath(); ctx.arc(truck.x - 8, ty0 + 1, 1.6, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.arc(truck.x + 8, ty0 + 1, 1.6, 0, Math.PI * 2); ctx.fill();
+    /* ⑤ 接驳无人机机队:车↔楼顶交叉协同 */
+    for(const c of couriers){
+      if(reduced || c.state === 'wait'){
+        if(c.at === 'truck') drone(truck.x - 10 + c.idx * 9, ty0 - 15, 4.4, .50);
+        else drone(c.pad.x, c.pad.y - 9, 4.4, .48);
+      } else drone(c.x, c.y, 5.4, .58);
+    }
+  }
+
+  function step(){
+    const B = skyTop - 60;
+    for(const p of nodes){
+      p.x += p.vx; p.y += p.vy;
+      if(p.x < -10) p.x = W + 10; if(p.x > W + 10) p.x = -10;
+      if(p.y < -10) p.y = B; if(p.y > B) p.y = -10;
+    }
+    for(let i = 0; i < drones.length; i++){
+      drones[i].t += drones[i].speed;
+      if(drones[i].t >= 1) drones[i] = newDrone();
+    }
+    for(const d of cDrones){ d.t += d.speed; if(d.t >= 1) d.t = 0; }
+    /* 配送车巡游 */
+    truck.x += truck.v;
+    if(truck.x > W + 30) truck.x = -30;
+    /* 接驳机队任务循环:车→楼顶 / 楼顶→车 / 楼顶→楼顶,错峰交叉 */
+    const hy = roadY - 17;
+    for(const c of couriers){
+      const hx = truck.x - 10 + c.idx * 9;   /* 各机在车顶的停驻位 */
+      if(c.state === 'wait'){
+        /* 停驻:跟随载体位置 */
+        if(c.at === 'truck'){ c.x = hx; c.y = hy; }
+        else { c.x = c.pad.x; c.y = c.pad.y - 9; }
+        if(--c.wait <= 0){
+          c.sx = c.x; c.sy = c.y; c.t = 0;
+          if(c.at === 'truck' || (Math.random() < .45 && pads.length > 1)){
+            /* 派往某栋楼顶(避开当前楼) */
+            let p = pads[Math.floor(Math.random() * pads.length)];
+            if(c.at === 'pad') for(let g = 0; g < 8 && p === c.pad; g++)
+              p = pads[Math.floor(Math.random() * pads.length)];
+            c.target = p; c.state = 'toPad';
+          } else c.state = 'toTruck';
+        }
+      } else if(c.state === 'toPad'){
+        c.t = Math.min(1, c.t + .008);
+        const p = c.target, t = c.t, u = 1 - t;
+        const cx = (c.sx + p.x) / 2, cy = Math.min(c.sy, p.y) - 90;
+        c.x = u * u * c.sx + 2 * u * t * cx + t * t * p.x;
+        c.y = u * u * c.sy + 2 * u * t * cy + t * t * (p.y - 9);
+        if(t >= 1){
+          c.at = 'pad'; c.pad = p; c.target = null;
+          c.state = 'wait'; c.wait = 160 + Math.random() * 420;
+        }
+      } else { /* toTruck:追踪行进中的配送车 */
+        c.x += (hx - c.x) * .022;
+        c.y += (hy - c.y) * .022;
+        if(Math.hypot(hx - c.x, hy - c.y) < 6){
+          c.at = 'truck'; c.pad = null;
+          c.state = 'wait'; c.wait = 140 + Math.random() * 320;
+        }
+      }
+    }
+    draw();
+    if(running) raf = requestAnimationFrame(step);
+  }
+
+  /* 首屏滚出视野时暂停动画,省电流畅 */
+  new IntersectionObserver(([en]) => {
+    running = en.isIntersecting && !reduced;
+    if(running && raf === null) raf = requestAnimationFrame(step);
+    if(!running && raf !== null){ cancelAnimationFrame(raf); raf = null; }
+  }).observe(cv);
+
+  addEventListener('resize', resize, {passive:true});
+  resize();
+  if(!reduced) raf = requestAnimationFrame(step);
+})();
+</script>
+</body>
+</html>
