@@ -206,6 +206,8 @@ section.alt .chip{background:#fff}
 .pub-item.expandable[open] .pub-detail::-webkit-scrollbar-track{background:transparent}
 .pub-item.expandable[open] .pub-detail::-webkit-scrollbar-thumb{background:rgba(0,102,204,.24);border-radius:999px}
 .pub-item.expandable[open] .pub-detail.drag-scrolling{cursor:grabbing;user-select:none}
+.pub-item.expandable.scrollable-detail[open] .pub-detail{max-height:min(320px,52vh);
+                                                        scroll-behavior:smooth}
 .expand-hint{display:inline-flex;align-items:center;gap:6px;margin-top:9px;
              font-size:12px;font-weight:600;color:var(--accent);letter-spacing:.02em}
 .expand-hint::after{content:"+";font-size:15px;line-height:1;transition:transform .35s var(--ease)}
@@ -513,7 +515,7 @@ footer p{margin:3px 0}
           Built power-grid inspection trajectory-planning models for urban and mountainous scenarios, mapping multi-constraint UAV missions to improved swarm-intelligence solvers and producing multiple SCI / core-journal outputs.
         </p></div>
       </div>
-      <details class="pub-item expandable long-detail">
+      <details class="pub-item expandable long-detail scrollable-detail">
         <summary>
           <div class="pub-title">Additional Applied Optimization &amp; Academic Practice</div>
           <div class="pub-meta">Selected supplementary project, bidding, and modeling work · 2020 — 2024</div>
@@ -580,7 +582,7 @@ footer p{margin:3px 0}
           Led the modeling team in a national mathematical-modeling competition, with work connected to logistics scheduling and operations-research decision models.
         </p></div>
       </div>
-      <details class="pub-item expandable long-detail">
+      <details class="pub-item expandable long-detail scrollable-detail">
         <summary>
           <div class="pub-title">
             Additional Honors &amp; Academic Competitions
