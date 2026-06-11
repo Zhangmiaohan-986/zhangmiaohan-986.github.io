@@ -198,7 +198,14 @@ section.alt .chip{background:#fff}
 .pub-item.expandable:not([open]):hover .pub-detail{max-height:0;opacity:0;margin-top:0}
 .pub-item.expandable[open]{border-color:rgba(0,102,204,.22);box-shadow:var(--shadow-hover)}
 .pub-item.expandable[open]::before{transform:scaleY(1)}
-.pub-item.expandable[open] .pub-detail{max-height:1900px;opacity:1;margin-top:14px}
+.pub-item.expandable[open] .pub-detail{max-height:min(1900px,68vh);opacity:1;margin-top:14px;
+                                       overflow-y:auto;overscroll-behavior:contain;
+                                       scrollbar-width:thin;scrollbar-color:rgba(0,102,204,.32) transparent;
+                                       cursor:grab}
+.pub-item.expandable[open] .pub-detail::-webkit-scrollbar{width:8px}
+.pub-item.expandable[open] .pub-detail::-webkit-scrollbar-track{background:transparent}
+.pub-item.expandable[open] .pub-detail::-webkit-scrollbar-thumb{background:rgba(0,102,204,.24);border-radius:999px}
+.pub-item.expandable[open] .pub-detail.drag-scrolling{cursor:grabbing;user-select:none}
 .expand-hint{display:inline-flex;align-items:center;gap:6px;margin-top:9px;
              font-size:12px;font-weight:600;color:var(--accent);letter-spacing:.02em}
 .expand-hint::after{content:"+";font-size:15px;line-height:1;transition:transform .35s var(--ease)}
@@ -225,18 +232,20 @@ section.alt .chip{background:#fff}
    学术动态 · 时间线
    ================================================================ */
 .timeline-shell{position:relative;margin-top:-8px}
-.timeline-shell::before{content:"";position:absolute;left:6px;top:18px;bottom:18px;width:1.5px;
+.timeline-shell::before{content:"";position:absolute;left:20px;top:18px;bottom:18px;width:1.5px;
                   background:linear-gradient(180deg,var(--accent) 0%,var(--border) 100%);opacity:.35}
 .timeline{position:relative;max-height:390px;overflow-y:auto;overscroll-behavior:contain;
-          scroll-snap-type:y proximity;padding:10px 10px 10px 30px;scrollbar-width:thin;
-          scrollbar-color:rgba(0,102,204,.38) transparent}
+          scroll-snap-type:y proximity;padding:10px 10px 10px 52px;scrollbar-width:thin;
+          scrollbar-color:rgba(0,102,204,.38) transparent;cursor:grab}
 .timeline::-webkit-scrollbar{width:8px}
 .timeline::-webkit-scrollbar-track{background:transparent}
 .timeline::-webkit-scrollbar-thumb{background:rgba(0,102,204,.28);border-radius:999px}
 .timeline.is-scrolling .tl-card{transform:scale(.985)}
+.timeline.drag-scrolling{cursor:grabbing;user-select:none;scroll-snap-type:none}
+.timeline.drag-scrolling .tl-card{pointer-events:none}
 .tl-item{position:relative;scroll-snap-align:start;padding-bottom:16px}
 .tl-item:last-child{padding-bottom:0}
-.tl-item::before{content:"";position:absolute;left:-29px;top:24px;width:11px;height:11px;
+.tl-item::before{content:"";position:absolute;left:-38px;top:24px;width:11px;height:11px;
                  border-radius:50%;background:var(--bg);border:2.5px solid var(--accent);
                  transition:transform .35s var(--ease),background .35s var(--ease),box-shadow .35s var(--ease)}
 .tl-item:hover::before,.tl-item.open::before{transform:scale(1.35);background:var(--accent);
@@ -811,6 +820,48 @@ if(timeline){
     });
   });
 }
+
+/* —— 鼠标拖拽滚动:用于时间线和展开详情区 —— */
+function enableDragScroll(el){
+  let active = false, moved = false, startY = 0, startTop = 0;
+  el.addEventListener('pointerdown', e => {
+    if(e.button !== 0) return;
+    active = true;
+    moved = false;
+    startY = e.clientY;
+    startTop = el.scrollTop;
+    el.classList.add('drag-scrolling');
+    el.setPointerCapture?.(e.pointerId);
+  });
+  el.addEventListener('pointermove', e => {
+    if(!active) return;
+    const dy = e.clientY - startY;
+    if(Math.abs(dy) > 4) moved = true;
+    if(moved){
+      e.preventDefault();
+      el.scrollTop = startTop - dy;
+    }
+  });
+  const endDrag = e => {
+    if(!active) return;
+    active = false;
+    el.classList.remove('drag-scrolling');
+    el.releasePointerCapture?.(e.pointerId);
+    if(moved){
+      el.dataset.dragMoved = '1';
+      setTimeout(() => delete el.dataset.dragMoved, 90);
+    }
+  };
+  el.addEventListener('pointerup', endDrag);
+  el.addEventListener('pointercancel', endDrag);
+  el.addEventListener('click', e => {
+    if(el.dataset.dragMoved === '1'){
+      e.preventDefault();
+      e.stopPropagation();
+    }
+  }, true);
+}
+document.querySelectorAll('.timeline,.pub-item.expandable .pub-detail').forEach(enableDragScroll);
 
 /* —— 页脚年份自动更新 —— */
 document.getElementById('year').textContent = new Date().getFullYear();
