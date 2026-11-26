@@ -604,12 +604,12 @@ footer{
 
             <div class="pillar-panel" id="panel-field" role="tabpanel" aria-labelledby="tab-field">
               <div class="pillar-panel-kicker" data-i18n="pf_kicker">Hardware-in-the-Loop &amp; Large-Scale Verification</div>
-              <div class="pillar-panel-title" data-i18n="pf_title">Physical 10-Vehicle Multi-Formation Closed Loop + 200-Node Sim2D Benchmark</div>
+              <div class="pillar-panel-title" data-i18n="pf_title">Autonomous 10-Vehicle Networked Traversal + 200-Node Sim2D Benchmark</div>
               <p data-i18n-html="pf_body">
-                Executed real-world closed-loop deployment on a <strong>10-vehicle autonomous ground fleet</strong>, validating coordinated obstacle avoidance, narrow-passage traversal, and terminal holding across <strong>two-row, dual-column, and triangular formations</strong> with live telemetry readback. Independently stress-tested scalability in a <strong>200-node Sim2D</strong> swarm testbed, achieving <strong>99.73% map coverage</strong> with <strong>zero illegal task or trajectory waypoints</strong>.
+                Validated end-to-end closed-loop coordination on a <strong>10-vehicle physical autonomous fleet</strong>, achieving <strong>autonomous inter-vehicle communication, dynamic formation networking, and collision-free traversal through complex obstacle environments</strong> with real-time state feedback. Independently stress-tested scalability in a <strong>200-node Sim2D</strong> swarm testbed, achieving <strong>99.73% map coverage</strong> with <strong>zero illegal task or trajectory waypoints</strong>.
               </p>
               <div class="pillar-metrics">
-                <span data-i18n="pf_m1">10 Real Vehicles · 3 Formations</span>
+                <span data-i18n="pf_m1">10-Vehicle Networked Fleet</span>
                 <span data-i18n="pf_m2">200-Node Sim2D · 99.73% Coverage</span>
                 <span data-i18n="pf_m3">0 Illegal Waypoints</span>
               </div>
@@ -1099,9 +1099,9 @@ const I18N = {
     sys_tag1: "Field Validation", sys_tag2: "Algorithm & System Lead",
     sys_title: "Resilient Multi-Vehicle Formation, Obstacle Avoidance & End-to-End Integration",
     pf_kicker: "Hardware-in-the-Loop & Large-Scale Verification",
-    pf_title: "Physical 10-Vehicle Multi-Formation Closed Loop + 200-Node Sim2D Benchmark",
-    pf_body: "Executed real-world closed-loop deployment on a <strong>10-vehicle autonomous ground fleet</strong>, validating coordinated obstacle avoidance, narrow-passage traversal, and terminal holding across <strong>two-row, dual-column, and triangular formations</strong> with live telemetry readback. Independently stress-tested scalability in a <strong>200-node Sim2D</strong> swarm testbed, achieving <strong>99.73% map coverage</strong> with <strong>zero illegal task or trajectory waypoints</strong>.",
-    pf_m1: "10 Real Vehicles · 3 Formations", pf_m2: "200-Node Sim2D · 99.73% Coverage", pf_m3: "0 Illegal Waypoints",
+    pf_title: "Autonomous 10-Vehicle Networked Traversal + 200-Node Sim2D Benchmark",
+    pf_body: "Validated end-to-end closed-loop coordination on a <strong>10-vehicle physical autonomous fleet</strong>, achieving <strong>autonomous inter-vehicle communication, dynamic formation networking, and collision-free traversal through complex obstacle environments</strong> with real-time state feedback. Independently stress-tested scalability in a <strong>200-node Sim2D</strong> swarm testbed, achieving <strong>99.73% map coverage</strong> with <strong>zero illegal task or trajectory waypoints</strong>.",
+    pf_m1: "10-Vehicle Networked Fleet", pf_m2: "200-Node Sim2D · 99.73% Coverage", pf_m3: "0 Illegal Waypoints",
     pl_kicker: "Full-Stack Algorithm Design & Subsystem Integration",
     pl_title: "From Core Decision Algorithms to Unified Sim-to-Real Fleet Orchestration",
     pl_body: "Architected the core <strong>task allocation, cooperative path planning, and elastic formation control</strong> stack, while owning cross-module coordination across <strong>simulation, inter-node communications, chassis control interfaces, and system integration</strong>. Standardized unified map, node-state, and action adapters so decision policies transition cleanly from Sim2D validation to real-vehicle execution.",
@@ -1187,9 +1187,9 @@ const I18N = {
     sys_tag1: "实车闭环验证", sys_tag2: "核心算法研发与项目统筹",
     sys_title: "多智能体弹性编队、协同避障过障与全链路系统联调",
     pf_kicker: "实车在环闭环验证 × 大规模仿真压力测试",
-    pf_title: "10 车实物多队形避障过障闭环 + 200 节点 Sim2D 零违规覆盖",
-    pf_body: "在 <strong>10 台真实无人车集群平台</strong>完成端到端闭环联调，实时打通节点接入、任务下发与状态回读，稳定实现<strong>两排、双列、三角多队形协同避障、窄口过障与终点值守</strong>；并独立构建 <strong>200 节点 Sim2D</strong> 大规模协同仿真基准，实现 <strong>99.73% 地图探索与路径覆盖率</strong>，<strong>非法任务点与非法路径点均为 0</strong>。",
-    pf_m1: "10 车实物 · 3 类动态队形", pf_m2: "200 节点 Sim2D · 99.73% 覆盖", pf_m3: "0 非法路径/任务点",
+    pf_title: "10 车自主通信编队组网穿越复杂障碍 + 200 节点 Sim2D 零违规验证",
+    pf_body: "在 <strong>10 车实物无人集群平台</strong>完成端到端闭环验证，实现<strong>多无人车自主通信协同、动态编队组网与复杂障碍环境自主避障穿越</strong>，全程打通分布式状态同步与实时调度闭环；并独立构建 <strong>200 节点 Sim2D</strong> 大规模协同仿真基准，实现 <strong>99.73% 地图探索与路径覆盖率</strong>，<strong>非法任务点与非法路径点均为 0</strong>。",
+    pf_m1: "10 车自主通信组网过障", pf_m2: "200 节点 Sim2D · 99.73% 覆盖", pf_m3: "0 非法路径/任务点",
     pl_kicker: "核心算法架构主导 × 跨子系统全链路统筹",
     pl_title: "贯通「任务分配—协同规划—弹性控制」与「仿真—通信—底盘」联调",
     pl_body: "独立主导核心<strong>任务分配、协同路径规划与弹性编队控制</strong>算法栈设计，同时统筹<strong>仿真验证、节点通信协议、车辆控制接口与硬件在环系统联调</strong>；构建统一地图、节点状态与动作语义适配器，确保上层多智能体决策算法可平滑迁移至实物集群执行。",
