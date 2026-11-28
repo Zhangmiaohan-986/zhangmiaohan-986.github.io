@@ -191,6 +191,10 @@ img{max-width:100%;display:block}
 .pill-btn.primary:hover{background:var(--accent);color:#fff;transform:translateY(-1px);box-shadow:0 8px 22px rgba(23,43,70,.22)}
 .pill-btn.secondary{background:#fff;color:var(--ink);border:1px solid var(--line-strong)}
 .pill-btn.secondary:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-1px)}
+.pill-btn:disabled{
+  background:var(--bg-alt);color:var(--text-3);border:1px solid var(--line);
+  cursor:not-allowed;transform:none;box-shadow:none;opacity:.85;
+}
 .hero-inline-links{
   display:inline-flex;align-items:center;gap:16px;margin-left:8px;
   font-size:14px;font-weight:500;
@@ -1074,8 +1078,11 @@ footer{
         <h3 data-i18n="cv_a2_title">A2 · Two-Page Résumé</h3>
         <p data-i18n="cv_a2_desc">Concise overview highlighting the 10-vehicle physical formation system, 5 first-author publications, applied optimization deployments, and technical toolkit.</p>
         <div class="cv-foot">
+          <!-- Temporarily disabled per user request:
           <a class="pill-btn primary" href="assets/cv/Miaohan_Zhang_CV_A2.pdf" target="_blank" rel="noopener" data-i18n="cv_a2_btn">Download A2 PDF</a>
-          <span style="font-size:12px;color:var(--text-3)" data-i18n="cv_pub_note">Two-page PDF · Updated 2026</span>
+          -->
+          <button type="button" class="pill-btn" disabled data-i18n="cv_a2_btn">Available Upon Request</button>
+          <span style="font-size:12px;color:var(--text-3)" data-i18n="cv_pub_note">Direct download temporarily paused · Email for PDF</span>
         </div>
       </div>
 
@@ -1084,7 +1091,10 @@ footer{
         <h3 data-i18n="cv_c2_title">C2 · Full Academic CV (3 Pages)</h3>
         <p data-i18n="cv_c2_desc">Complete publication record, comprehensive project descriptions, methodological benchmarks, and academic honors.</p>
         <div class="cv-foot">
+          <!-- Temporarily disabled per user request:
           <a class="pill-btn secondary" href="assets/cv/Miaohan_Zhang_CV_C2.pdf" target="_blank" rel="noopener" data-i18n="cv_c2_btn">Download C2 PDF</a>
+          -->
+          <button type="button" class="pill-btn" disabled data-i18n="cv_c2_btn">Available Upon Request</button>
         </div>
       </div>
     </div>
@@ -1198,10 +1208,10 @@ const I18N = {
     cv_eyebrow: "Curriculum Vitae", cv_sec_title: "Download CV & Connect",
     cv_a2_tag: "Primary · Tech & Research Roles", cv_a2_title: "A2 · Two-Page Executive Résumé",
     cv_a2_desc: "High-density two-page profile highlighting the 10-vehicle physical formation system, 5 first-author Q1/Top-tier journals, production-deployed solvers, and core engineering stack.",
-    cv_a2_btn: "Download A2 PDF", cv_pub_note: "Two-page PDF · Updated 2026",
+    cv_a2_btn: "Available Upon Request", cv_pub_note: "Direct download temporarily paused · Email for PDF",
     cv_c2_tag: "Secondary · Academic & Faculty Inquiries", cv_c2_title: "C2 · Full Academic CV (3 Pages)",
     cv_c2_desc: "Complete 13-paper publication record, comprehensive algorithmic benchmarks, enterprise system deployments, and academic honors.",
-    cv_c2_btn: "Download C2 PDF",
+    cv_c2_btn: "Available Upon Request",
     ct_title: "Open to Research Collaborations, Algorithm Roles & Academic Exchange",
     ct_sub: "Miaohan Zhang (张淼寒) · College of Artificial Intelligence, Nankai University · 1120240303@mail.nankai.edu.cn",
     ct_email: "Email Me",
@@ -1286,10 +1296,10 @@ const I18N = {
     cv_eyebrow: "个人简历", cv_sec_title: "简历下载与联系方式",
     cv_a2_tag: "投递主版 · 顶尖科技公司与科研院所", cv_a2_title: "A2 · 两页精炼主版简历",
     cv_a2_desc: "高密度浓缩 10 车实车系统、5 篇一作顶刊、企业生产级落地项目与核心算法技术栈，适配 30 秒高效初筛。",
-    cv_a2_btn: "下载 A2 简历 PDF", cv_pub_note: "两页投递主版 · 2026 更新",
+    cv_a2_btn: "暂未开放下载 · 欢迎邮件索取", cv_pub_note: "简历 PDF 暂不提供直接下载，如需请邮件联系",
     cv_c2_tag: "完整学术版 · 教职申请与深度合作", cv_c2_title: "C2 · 三页完整学术履历",
     cv_c2_desc: "涵盖 13 篇完整论文目录、详尽实验基准、企业系统部署细节与全部学术荣誉。",
-    cv_c2_btn: "下载 C2 完整学术版 PDF",
+    cv_c2_btn: "暂未开放下载 · 欢迎邮件索取",
     ct_title: "欢迎科研合作、顶尖算法岗位沟通与学术交流",
     ct_sub: "张淼寒 (Miaohan Zhang) · 南开大学人工智能学院 · 1120240303@mail.nankai.edu.cn",
     ct_email: "发送邮件",
